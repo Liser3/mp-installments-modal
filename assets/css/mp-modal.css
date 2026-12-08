@@ -1,0 +1,979 @@
+/* MP Calculadora de Cuotas — estilos del botón y el modal (v1.4)
+   Las variables --liser-mpim-primary, --liser-mpim-btn-text, --liser-mpim-bg y --liser-mpim-text se inyectan desde los ajustes. */
+
+.liser-mpim-wrap,
+.liser-mpim-overlay {
+	--liser-mpim-primary: #009ee3;
+	--liser-mpim-btn-text: #ffffff;
+	--liser-mpim-bg: #ffffff;
+	--liser-mpim-text: #1f2933;
+	--liser-mpim-border: #e2e8f0;
+	--liser-mpim-muted: #64748b;
+	--liser-mpim-soft: #f4f6f8;
+	--liser-mpim-ok: #0f8a4f;
+	--liser-mpim-ok-bg: #e7f6ee;
+	--liser-mpim-warn: #b45309;
+	--liser-mpim-warn-bg: #fdf3e3;
+	--liser-mpim-badge: #f59e0b;
+	--liser-mpim-danger: #e5484d;
+}
+
+@supports (color: color-mix(in srgb, red, blue)) {
+	.liser-mpim-wrap,
+	.liser-mpim-overlay {
+		--liser-mpim-border: color-mix(in srgb, var(--liser-mpim-text) 14%, transparent);
+		--liser-mpim-muted: color-mix(in srgb, var(--liser-mpim-text) 62%, transparent);
+		--liser-mpim-soft: color-mix(in srgb, var(--liser-mpim-text) 5%, transparent);
+	}
+}
+
+/* ---------- Botón ---------- */
+.liser-mpim-wrap {
+	margin: 12px 0;
+}
+
+.liser-mpim-wrap .liser-mpim-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 12px 22px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--liser-mpim-primary);
+	color: var(--liser-mpim-btn-text);
+	font: inherit;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.35);
+	transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.liser-mpim-wrap .liser-mpim-btn:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 10px 20px -8px rgba(15, 23, 42, 0.4);
+}
+
+.liser-mpim-wrap .liser-mpim-btn:focus-visible {
+	outline: 3px solid var(--liser-mpim-primary);
+	outline-offset: 3px;
+}
+
+.liser-mpim-btn__icon {
+	flex: none;
+}
+
+/* ---------- Overlay y modal ---------- */
+html.liser-mpim-lock {
+	overflow: hidden;
+	scrollbar-gutter: stable;
+}
+
+.liser-mpim-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 999999;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 16px;
+	background: rgba(15, 23, 42, 0.6);
+	overscroll-behavior: contain;
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.liser-mpim-overlay.is-open {
+	opacity: 1;
+	visibility: visible;
+}
+
+.liser-mpim-modal {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: 520px;
+	max-height: min(92vh, 760px);
+	background: var(--liser-mpim-bg);
+	color: var(--liser-mpim-text);
+	border-radius: 22px;
+	box-shadow: 0 24px 48px -16px rgba(15, 23, 42, 0.45);
+	font-size: 15px;
+	line-height: 1.45;
+	overflow: hidden;
+	transform: translate3d(0, 14px, 0) scale(0.98);
+	transition: transform 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
+	contain: layout style;
+	outline: none;
+	box-sizing: border-box;
+}
+
+.liser-mpim-modal *,
+.liser-mpim-modal *::before,
+.liser-mpim-modal *::after {
+	box-sizing: border-box;
+}
+
+.liser-mpim-overlay.is-open .liser-mpim-modal {
+	transform: translate3d(0, 0, 0);
+	will-change: transform;
+}
+
+.liser-mpim-handle {
+	display: none;
+	width: 42px;
+	height: 5px;
+	margin: 10px auto 0;
+	border-radius: 999px;
+	background: var(--liser-mpim-border);
+	touch-action: none;
+}
+
+.liser-mpim-modal .liser-mpim-close {
+	position: absolute;
+	top: 12px;
+	right: 12px;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 34px;
+	height: 34px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 999px;
+	background: var(--liser-mpim-danger);
+	color: #fff;
+	cursor: pointer;
+	box-shadow: 0 4px 10px -4px rgba(229, 72, 77, 0.6);
+	transition: transform 0.15s ease;
+}
+
+.liser-mpim-modal .liser-mpim-close svg {
+	width: 18px;
+	height: 18px;
+}
+
+.liser-mpim-modal .liser-mpim-close:hover {
+	transform: scale(1.06);
+}
+
+.liser-mpim-modal .liser-mpim-close:focus-visible,
+.liser-mpim-modal button:focus-visible {
+	outline: 3px solid var(--liser-mpim-primary);
+	outline-offset: 2px;
+}
+
+.liser-mpim-body {
+	flex: 1 1 auto;
+	min-height: 0;
+	padding: 52px 22px 22px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	-webkit-overflow-scrolling: touch;
+}
+
+.liser-mpim-modal .liser-mpim-ico {
+	flex: none;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.liser-mpim-modal [hidden],
+.liser-mpim-screen[hidden] {
+	display: none !important;
+}
+
+.liser-mpim-screen {
+	animation: liser-mpim-in 0.22s ease both;
+}
+
+@keyframes liser-mpim-in {
+	from { opacity: 0; transform: translate3d(0, 8px, 0); }
+	to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+.liser-mpim-admin-note {
+	margin: 0 0 14px;
+	padding: 10px 12px;
+	border-left: 4px solid var(--liser-mpim-badge);
+	border-radius: 8px;
+	background: var(--liser-mpim-warn-bg);
+	color: var(--liser-mpim-warn);
+	font-size: 0.85rem;
+}
+
+/* ---------- Pantalla 1: elegir método ---------- */
+.liser-mpim-hero {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	margin: -8px 0 20px;
+	text-align: center;
+}
+
+.liser-mpim-hero__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 56px;
+	height: 56px;
+	margin-bottom: 14px;
+	border-radius: 16px;
+	background: var(--liser-mpim-primary);
+	color: var(--liser-mpim-btn-text);
+	box-shadow: 0 10px 20px -10px var(--liser-mpim-primary);
+}
+
+.liser-mpim-modal .liser-mpim-hero__title {
+	margin: 0 0 6px;
+	padding: 0;
+	color: var(--liser-mpim-text);
+	font-size: 1.35rem;
+	font-weight: 800;
+	line-height: 1.2;
+}
+
+.liser-mpim-hero__sub {
+	margin: 0;
+	color: var(--liser-mpim-muted);
+	font-size: 0.92rem;
+}
+
+.liser-mpim-priceline {
+	display: flex;
+	align-items: baseline;
+	justify-content: center;
+	gap: 8px;
+	margin: 12px 0 0;
+	color: var(--liser-mpim-muted);
+	font-size: 0.9rem;
+}
+
+.liser-mpim-priceline strong {
+	color: var(--liser-mpim-text);
+	font-size: 1.15rem;
+	font-weight: 800;
+}
+
+.liser-mpim-priceline--detail {
+	justify-content: flex-start;
+	margin: 0 0 12px;
+}
+
+.liser-mpim-note {
+	margin: 4px 0 0;
+	color: var(--liser-mpim-muted);
+	font-size: 0.8rem;
+}
+
+.liser-mpim-options {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px 12px;
+	padding-top: 8px;
+}
+
+.liser-mpim-options > .liser-mpim-option:last-child:nth-child(odd) {
+	grid-column: 1 / -1;
+}
+
+.liser-mpim-modal .liser-mpim-option {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 4px;
+	min-width: 0;
+	margin: 0;
+	padding: 20px 12px 16px;
+	border: 1.5px solid var(--liser-mpim-border);
+	border-radius: 16px;
+	background: var(--liser-mpim-bg);
+	color: var(--liser-mpim-text);
+	font: inherit;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.liser-mpim-modal .liser-mpim-option:hover {
+	border-color: var(--liser-mpim-primary);
+	box-shadow: 0 10px 22px -14px rgba(15, 23, 42, 0.5);
+	transform: translateY(-1px);
+}
+
+.liser-mpim-modal .liser-mpim-option.has-badge {
+	border-color: var(--liser-mpim-badge);
+}
+
+.liser-mpim-option__badge {
+	position: absolute;
+	top: -11px;
+	left: 50%;
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	max-width: calc(100% - 16px);
+	padding: 3px 10px;
+	border-radius: 999px;
+	background: var(--liser-mpim-badge);
+	color: #fff;
+	font-size: 0.7rem;
+	font-weight: 700;
+	line-height: 1.3;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	transform: translateX(-50%);
+}
+
+.liser-mpim-option__icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 46px;
+	height: 46px;
+	margin-bottom: 6px;
+	border-radius: 999px;
+	background: var(--liser-mpim-soft);
+	color: var(--liser-mpim-primary);
+}
+
+.liser-mpim-option__name {
+	font-weight: 700;
+	font-size: 0.98rem;
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.liser-mpim-option__desc {
+	color: var(--liser-mpim-muted);
+	font-size: 0.8rem;
+	line-height: 1.35;
+	overflow-wrap: anywhere;
+}
+
+/* Chips de descuento / recargo */
+.liser-mpim-chip {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 999px;
+	font-size: 0.72rem;
+	font-weight: 700;
+	line-height: 1.4;
+	white-space: nowrap;
+}
+
+.liser-mpim-chip--discount {
+	background: var(--liser-mpim-ok);
+	color: #fff;
+}
+
+.liser-mpim-chip--surcharge {
+	background: var(--liser-mpim-warn-bg);
+	color: var(--liser-mpim-warn);
+}
+
+.liser-mpim-option .liser-mpim-chip {
+	margin-top: 4px;
+}
+
+/* ---------- Pantalla 2: detalle ---------- */
+.liser-mpim-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin: -10px 0 16px;
+	min-height: 34px;
+	padding-right: 36px;
+}
+
+.liser-mpim-modal .liser-mpim-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	margin: 0;
+	padding: 6px 8px 6px 2px;
+	border: 0;
+	background: none;
+	color: var(--liser-mpim-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.liser-mpim-modal .liser-mpim-back:hover {
+	color: var(--liser-mpim-primary);
+}
+
+.liser-mpim-topbar__title {
+	font-weight: 800;
+	font-size: 1.1rem;
+}
+
+.liser-mpim-method-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	max-width: 60%;
+	padding: 5px 12px;
+	border-radius: 999px;
+	background: var(--liser-mpim-soft);
+	color: var(--liser-mpim-text);
+	font-size: 0.82rem;
+	font-weight: 700;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+/* Tarjeta de oferta */
+.liser-mpim-offer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin: 0 0 14px;
+	padding: 16px 18px;
+	border-radius: 16px;
+	background: var(--liser-mpim-soft);
+}
+
+.liser-mpim-offer--discount {
+	background: var(--liser-mpim-ok-bg);
+	box-shadow: inset 0 0 0 1px rgba(15, 138, 79, 0.25);
+}
+
+.liser-mpim-offer--surcharge {
+	background: var(--liser-mpim-warn-bg);
+	box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.22);
+}
+
+.liser-mpim-offer__main {
+	min-width: 0;
+}
+
+.liser-mpim-offer__name {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	font-weight: 800;
+	font-size: 1.02rem;
+}
+
+.liser-mpim-offer--discount .liser-mpim-offer__name {
+	color: var(--liser-mpim-ok);
+}
+
+.liser-mpim-offer--surcharge .liser-mpim-offer__name {
+	color: var(--liser-mpim-warn);
+}
+
+.liser-mpim-offer__desc {
+	margin-top: 4px;
+	color: var(--liser-mpim-muted);
+	font-size: 0.82rem;
+	line-height: 1.35;
+}
+
+.liser-mpim-offer__price {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 3px;
+	text-align: right;
+}
+
+.liser-mpim-offer__price strong {
+	font-size: 1.6rem;
+	font-weight: 800;
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+
+.liser-mpim-offer--discount .liser-mpim-offer__price strong {
+	color: var(--liser-mpim-ok);
+}
+
+.liser-mpim-offer__was {
+	color: var(--liser-mpim-muted);
+	font-size: 0.82rem;
+	text-decoration: line-through;
+}
+
+.liser-mpim-adjust {
+	margin: 0 0 12px;
+	color: var(--liser-mpim-muted);
+	font-size: 0.85rem;
+}
+
+/* Mejor cuota sin interés */
+.liser-mpim-best {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	margin: 0 0 16px;
+	padding: 14px 16px;
+	border: 1.5px solid var(--liser-mpim-border);
+	border-radius: 16px;
+	background: var(--liser-mpim-bg);
+	box-shadow: 0 10px 24px -16px rgba(15, 23, 42, 0.45);
+}
+
+.liser-mpim-best__icon {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: var(--liser-mpim-ok-bg);
+	color: var(--liser-mpim-ok);
+}
+
+.liser-mpim-best__main {
+	min-width: 0;
+}
+
+.liser-mpim-best__title {
+	color: var(--liser-mpim-ok);
+	font-size: 1.05rem;
+	font-weight: 800;
+	line-height: 1.25;
+}
+
+.liser-mpim-best__sub {
+	margin-top: 2px;
+	color: var(--liser-mpim-muted);
+	font-size: 0.82rem;
+}
+
+/* Otras cuotas */
+.liser-mpim-divider {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin: 6px 0 4px;
+	color: var(--liser-mpim-muted);
+	font-size: 0.78rem;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+.liser-mpim-divider::before,
+.liser-mpim-divider::after {
+	content: "";
+	flex: 1 1 auto;
+	height: 1px;
+	background: var(--liser-mpim-border);
+}
+
+.liser-mpim-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.liser-mpim-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin: 0;
+	padding: 12px 2px;
+	border-bottom: 1px solid var(--liser-mpim-border);
+}
+
+.liser-mpim-row:last-child {
+	border-bottom: 0;
+}
+
+.liser-mpim-row__left {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.liser-mpim-row__n {
+	color: var(--liser-mpim-primary);
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.liser-mpim-row__amount {
+	font-size: 1.05rem;
+	font-weight: 800;
+}
+
+.liser-mpim-row__meta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 1px;
+	text-align: right;
+}
+
+.liser-mpim-row__total {
+	color: var(--liser-mpim-text);
+	font-size: 0.85rem;
+	font-weight: 600;
+}
+
+.liser-mpim-row--free .liser-mpim-row__n,
+.liser-mpim-row--free .liser-mpim-row__amount {
+	color: var(--liser-mpim-ok);
+}
+
+.liser-mpim-row__extra {
+	color: var(--liser-mpim-muted);
+	font-size: 0.75rem;
+}
+
+.liser-mpim-row__extra--free {
+	color: var(--liser-mpim-ok);
+	font-weight: 700;
+}
+
+/* ---------- Bloques (tarjetas / bancos) ---------- */
+.liser-mpim-block {
+	margin: 0 0 16px;
+}
+
+.liser-mpim-block--results {
+	margin-bottom: 8px;
+}
+
+.liser-mpim-modal .liser-mpim-h3 {
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--liser-mpim-text);
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.liser-mpim-picker {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+	gap: 8px;
+}
+
+.liser-mpim-modal .liser-mpim-card-btn {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 5px;
+	min-width: 0;
+	margin: 0;
+	padding: 10px 4px 8px;
+	border: 1.5px solid var(--liser-mpim-border);
+	border-radius: 12px;
+	background: var(--liser-mpim-bg);
+	color: var(--liser-mpim-text);
+	font: inherit;
+	cursor: pointer;
+	transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.liser-mpim-modal .liser-mpim-card-btn:hover {
+	border-color: var(--liser-mpim-primary);
+}
+
+.liser-mpim-modal .liser-mpim-card-btn[aria-pressed="true"] {
+	border-color: var(--liser-mpim-primary);
+	background: var(--liser-mpim-soft);
+	box-shadow: inset 0 0 0 1px var(--liser-mpim-primary);
+}
+
+.liser-mpim-card-btn__logo {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 28px;
+	color: var(--liser-mpim-primary);
+}
+
+.liser-mpim-card-btn__logo img {
+	display: block;
+	max-width: 40px;
+	height: 26px;
+	object-fit: contain;
+}
+
+.liser-mpim-card-btn__name {
+	max-width: 100%;
+	color: var(--liser-mpim-muted);
+	font-size: 0.68rem;
+	font-weight: 600;
+	line-height: 1.2;
+	text-align: center;
+	overflow-wrap: anywhere;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+/* Selector de banco */
+.liser-mpim-modal .liser-mpim-select {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	width: 100%;
+	margin: 0;
+	padding: 12px 14px;
+	border: 1.5px solid var(--liser-mpim-border);
+	border-radius: 12px;
+	background: var(--liser-mpim-bg);
+	color: var(--liser-mpim-muted);
+	font: inherit;
+	font-weight: 600;
+	text-align: left;
+	cursor: pointer;
+	transition: border-color 0.15s ease;
+}
+
+.liser-mpim-modal .liser-mpim-select.has-value {
+	color: var(--liser-mpim-text);
+}
+
+.liser-mpim-modal .liser-mpim-select:hover:not(:disabled),
+.liser-mpim-modal .liser-mpim-select.is-open {
+	border-color: var(--liser-mpim-primary);
+}
+
+.liser-mpim-modal .liser-mpim-select:disabled {
+	cursor: default;
+}
+
+.liser-mpim-select:disabled .liser-mpim-select__chev {
+	display: none;
+}
+
+.liser-mpim-select__value {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.liser-mpim-select__chev {
+	flex: none;
+	transition: transform 0.18s ease;
+}
+
+.liser-mpim-select.is-open .liser-mpim-select__chev {
+	transform: rotate(180deg);
+}
+
+.liser-mpim-banks {
+	max-height: 210px;
+	margin-top: 6px;
+	padding: 4px;
+	border: 1.5px solid var(--liser-mpim-border);
+	border-radius: 12px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+}
+
+.liser-mpim-modal .liser-mpim-bank-btn {
+	display: block;
+	width: 100%;
+	margin: 0;
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 8px;
+	background: none;
+	color: var(--liser-mpim-text);
+	font: inherit;
+	font-size: 0.9rem;
+	text-align: left;
+	cursor: pointer;
+}
+
+.liser-mpim-modal .liser-mpim-bank-btn:hover {
+	background: var(--liser-mpim-soft);
+}
+
+.liser-mpim-modal .liser-mpim-bank-btn[aria-selected="true"] {
+	background: var(--liser-mpim-soft);
+	color: var(--liser-mpim-primary);
+	font-weight: 700;
+}
+
+/* ---------- Estados ---------- */
+.liser-mpim-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	padding: 22px 0;
+	color: var(--liser-mpim-muted);
+}
+
+.liser-mpim-spinner {
+	width: 20px;
+	height: 20px;
+	border: 3px solid var(--liser-mpim-border);
+	border-top-color: var(--liser-mpim-primary);
+	border-radius: 50%;
+	animation: liser-mpim-spin 0.7s linear infinite;
+}
+
+@keyframes liser-mpim-spin {
+	to { transform: rotate(360deg); }
+}
+
+.liser-mpim-error {
+	margin: 0 0 14px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	background: #fdecec;
+	color: #a12327;
+	font-size: 0.88rem;
+}
+
+/* ---------- Pie ---------- */
+.liser-mpim-foot {
+	margin-top: 14px;
+	padding-top: 14px;
+	border-top: 1px solid var(--liser-mpim-border);
+}
+
+.liser-mpim-foot__text {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 0;
+	color: var(--liser-mpim-muted);
+	font-size: 0.8rem;
+}
+
+.liser-mpim-foot__text .liser-mpim-ico {
+	margin-top: 2px;
+}
+
+.liser-mpim-logos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 10px;
+}
+
+.liser-mpim-logos[hidden] {
+	display: none;
+}
+
+.liser-mpim-logo {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 44px;
+	height: 28px;
+	border: 1px solid var(--liser-mpim-border);
+	border-radius: 6px;
+	background: #fff;
+}
+
+.liser-mpim-logo img {
+	display: block;
+	width: 34px;
+	height: 22px;
+	object-fit: contain;
+}
+
+/* ---------- Promociones ---------- */
+.liser-mpim-section {
+	margin-top: 16px;
+	padding-top: 14px;
+	border-top: 1px solid var(--liser-mpim-border);
+}
+
+.liser-mpim-promos {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--liser-mpim-muted);
+	font-size: 0.85rem;
+}
+
+/* ---------- Móvil: hoja inferior ---------- */
+@media (max-width: 640px) {
+	.liser-mpim-overlay {
+		align-items: flex-end;
+		padding: 0;
+	}
+
+	.liser-mpim-modal {
+		max-width: none;
+		max-height: 92vh;
+		max-height: 92dvh;
+		border-radius: 22px 22px 0 0;
+		transform: translate3d(0, 40px, 0);
+	}
+
+	.liser-mpim-handle {
+		display: block;
+		flex: none;
+	}
+
+	.liser-mpim-body {
+		padding: 40px 18px calc(22px + env(safe-area-inset-bottom, 0px));
+	}
+
+	.liser-mpim-modal .liser-mpim-close {
+		top: 18px;
+	}
+
+	.liser-mpim-offer__price strong {
+		font-size: 1.4rem;
+	}
+}
+
+@media (max-width: 360px) {
+	.liser-mpim-options {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.liser-mpim-overlay,
+	.liser-mpim-modal,
+	.liser-mpim-screen,
+	.liser-mpim-wrap .liser-mpim-btn,
+	.liser-mpim-modal .liser-mpim-option {
+		transition: none;
+		animation: none;
+	}
+
+	.liser-mpim-spinner {
+		animation-duration: 1.6s;
+	}
+}
+
+.liser-mpim-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Pantalla de métodos dentro de un canal: barra superior con "Volver" y el canal elegido */
+.liser-mpim-topbar + .liser-mpim-hero {
+	margin-top: 0;
+}
